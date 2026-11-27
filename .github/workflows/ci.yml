@@ -12,7 +12,11 @@ jobs:
   ci:
     name: '${{ matrix.os.name}} | Java ${{ matrix.java.version}}'
     if: ${{ github.repository == 'spring-projects/spring-boot' || github.repository == 'spring-projects/spring-boot-commercial' || github.repository == 'WarpBuilds/spring-boot' }}
-    runs-on: "warpdev-ubuntu-2404-x64-8x;stack=wnomadinternalsbxci;snapshot.key=ci;snapshot.ref=${{ github.ref }};snapshot.repo=${{ github.repository }};snapshot.persist=true;node.name=dev-0002"
+    runs-on: "warpdev-ubuntu-2404-x64-8x;stack=wnomadinternalsbxci;snapshot.key=ci2;snapshot.ref=${{ github.ref }};snapshot.repo=${{ github.repository }};snapshot.persist=true;node.name=dev-0002"
+    env:
+      # Benchmark: point Spring's remote Gradle cache (ge.spring.io) at a dead address, so every run
+      # uses only the local build cache on the runner's own disk, like a team without a shared cache.
+      DEVELOCITY_CACHE_SERVER: http://127.0.0.1:9
     strategy:
       fail-fast: false
       matrix:
