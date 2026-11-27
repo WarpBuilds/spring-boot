@@ -3,29 +3,24 @@ on:
   push:
     branches:
       - 'main'
+      - 'warp-bench-plain'
+      - 'warp-bench-snapshot'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   ci:
     name: '${{ matrix.os.name}} | Java ${{ matrix.java.version}}'
-    if: ${{ github.repository == 'spring-projects/spring-boot' || github.repository == 'spring-projects/spring-boot-commercial' }}
-    runs-on: ${{ matrix.os.id }}
+    if: ${{ github.repository == 'spring-projects/spring-boot' || github.repository == 'spring-projects/spring-boot-commercial' || github.repository == 'WarpBuilds/spring-boot' }}
+    runs-on: "warpdev-ubuntu-2404-x64-8x;stack=wnomadinternalsbxci;node.name=dev-0002"
     strategy:
       fail-fast: false
       matrix:
         os:
           - id: ${{ vars.UBUNTU_MEDIUM || 'ubuntu-latest' }}
             name: Linux
-          - id: windows-latest
-            name: Windows
         java:
           - version: 17
-            toolchain: true
-          - version: 21
-            toolchain: true
-          - version: 25
-            toolchain: false
-          - version: 27
             toolchain: true
         exclude:
           - os:
