@@ -40,6 +40,12 @@ jobs:
           git config --global core.autocrlf true
           git config --global core.longPaths true
           Stop-Service -name Docker
+      - name: Map the hostname to 127.0.1.1 (benchmark workaround)
+        # Our runner's hostname has no /etc/hosts entry and its IPv4 is 198.18.0.2, so InetAddress.getLocalHost()
+        # is not an internal address and HttpComponentsFilteredDnsResolverTests fail. Debian maps the hostname to 127.0.1.1 by default.
+        if: ${{ runner.os == 'Linux' }}
+        run: echo "127.0.1.1 $(hostname)" | sudo tee -a /etc/hosts
+
       - name: Check Out Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build
