@@ -45,12 +45,16 @@ runs:
       uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       with:
         cache-provider: basic
+        # Benchmark: no GitHub Actions cache for Gradle User Home, so runs compare the runner's own disk only.
+        cache-disabled: true
         cache-read-only: false
         develocity-access-key: ${{ inputs.develocity-access-key }}
     - name: Set Up Gradle
       uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       with:
         cache-provider: basic
+        # Benchmark: no GitHub Actions cache for Gradle User Home, so runs compare the runner's own disk only.
+        cache-disabled: true
         develocity-access-key: ${{ inputs.develocity-access-key }}
         develocity-token-expiry: 4
     - name: Configure Gradle Properties
